@@ -100,7 +100,7 @@ REQRES_API-ts/
 
 ```bash
 # Clone the repository
-git clone https://github.com/<your-username>/REQRES_API-ts.git
+git clone https://github.com/ashakiranjyoti/REQRES_API-TS.git
 cd REQRES_API-ts
 
 # Install dependencies
