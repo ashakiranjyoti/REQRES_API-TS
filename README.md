@@ -156,17 +156,44 @@ npm run test:report
 
 ---
 
-## 🤖 CI/CD with GitHub Actions
+## 📊 Allure Reports
 
-Two workflows are included:
+### Run locally
 
-**`api-tests.yml`** — primary pipeline:
-1. Checks out code
-2. Sets up Node.js 18
-3. Installs dependencies and Playwright
-4. Runs all tests with `TEST_ENV=qa`
-5. Uploads the HTML report as an artifact (retained 7 days)
+```bash
+# Run tests (generates allure-results/)
+npm test
 
-**`playwright.yml`** — general Playwright pipeline (LTS Node, 30-day report retention).
+# Generate and open the report
+npx allure serve allure-results
+```
 
-Both trigger on push and pull requests to `main`.
+### View on GitHub Pages
+
+After every push to `main`, the Allure report is automatically published to:
+
+```
+https://ashakiranjyoti.github.io/demoblaze_playwright_ts/
+```
+
+The report includes:
+- ✅ Pass / ❌ Fail breakdown per suite
+- 📈 Trend history across runs
+- 🔍 Per-test logs, steps, and screenshots on failure
+- ⏱️ Duration timeline
+
+---
+
+## 🤖 CI/CD
+
+Tests run automatically on every push and pull request to `main` via **GitHub Actions**.
+
+The pipeline:
+1. Checks out the code
+2. Sets up Node.js (LTS)
+3. Installs dependencies
+4. Installs Playwright browsers
+5. Runs all tests
+6. Generates Allure report
+7. Publishes report to GitHub Pages
+8. Uploads HTML report as artifact (30-day retention)
